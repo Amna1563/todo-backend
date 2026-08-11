@@ -7,6 +7,32 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+const Todo = require("./models/todo");
+
+
+// Alle Todos anzeigen
+app.get("/todos", async (req, res) => {
+try {
+const todos = await Todo.find();
+res.json(todos);
+} catch (error) {
+res.status(500).json({ message: error.message });
+}
+});
+
+// Todo erstellen
+app.post("/todos", async (req, res) => {
+try {
+const todo = new Todo({
+title: req.body.title
+});
+const savedTodo = await todo.save();
+res.status(201).json(savedTodo);
+} catch (error) {
+res.status(400).json({ message: error.message });
+}
+});
+
 
 mongoose.connect(process.env.MONGO_URI)
 .then(() => {

@@ -19,7 +19,7 @@ res.json(todos);
 res.status(500).json({ message: error.message });
 }
 });
-
+app.use(express.json());
 // Todo erstellen
 app.post("/todos", async (req, res) => {
 try {

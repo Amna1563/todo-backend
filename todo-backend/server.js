@@ -34,6 +34,27 @@ res.status(400).json({ message: error.message });
 });
 
 
+
+// Todo aktualisieren
+app.put("/todos/:id", async (req, res) => {
+try {
+const todo = await Todo.findByIdAndUpdate(
+req.params.id,
+req.body,
+{ new: true }
+);
+
+if (!todo) {
+return res.status(404).json({ message: "Todo nicht gefunden" });
+}
+
+res.json(todo);
+} catch (error) {
+res.status(400).json({ message: error.message });
+}
+});
+
+
 mongoose.connect(process.env.MONGO_URI)
 .then(() => {
 console.log("MongoDB verbunden!");

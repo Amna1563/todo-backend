@@ -54,6 +54,21 @@ res.status(400).json({ message: error.message });
 }
 });
 
+// Todo Löschennp
+app.delete("/todos/:id", async (req, res) => {
+try {
+const todo = await Todo.findByIdAndDelete(req.params.id);
+
+if (!todo) {
+return res.status(404).json({ message: "Todo nicht gefunden" });
+}
+
+res.json({ message: "Todo gelöscht" });
+} catch (error) {
+res.status(500).json({ message: error.message });
+}
+});
+
 
 mongoose.connect(process.env.MONGO_URI)
 .then(() => {

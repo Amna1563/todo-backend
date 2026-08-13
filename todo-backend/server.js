@@ -13,18 +13,23 @@ const Todo = require("./models/todo");
 // Alle Todos anzeigen
 app.get("/todos", async (req, res) => {
 try {
-const todos = await Todo.find();
+const todos = await Todo.find(
+);
 res.json(todos);
 } catch (error) {
 res.status(500).json({ message: error.message });
 }
 });
 app.use(express.json());
+
 // Todo erstellen
 app.post("/todos", async (req, res) => {
 try {
 const todo = new Todo({
-title: req.body.title
+title: req.body.title,
+description: req.body.description,
+completed: req.body.completed,
+category: req.body.category
 });
 const savedTodo = await todo.save();
 res.status(201).json(savedTodo);
@@ -41,6 +46,14 @@ try {
 const todo = await Todo.findByIdAndUpdate(
 req.params.id,
 req.body,
+{
+    title: req.body.title,
+description: req.body.description,
+completed: req.body.completed,
+category: req.body.category
+
+},
+
 { new: true }
 );
 
@@ -54,7 +67,7 @@ res.status(400).json({ message: error.message });
 }
 });
 
-// Todo Löschennp
+// Todo Löschen
 app.delete("/todos/:id", async (req, res) => {
 try {
 const todo = await Todo.findByIdAndDelete(req.params.id);

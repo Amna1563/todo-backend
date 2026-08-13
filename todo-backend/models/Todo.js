@@ -12,6 +12,11 @@ default: ""
 completed: {
 type: Boolean,
 default: false
+},
+
+category: {
+    type: String,
+    default: "Sonstiges"
 }
 });
 

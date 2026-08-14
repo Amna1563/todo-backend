@@ -13,13 +13,26 @@ const Todo = require("./models/todo");
 // Alle Todos anzeigen
 app.get("/todos", async (req, res) => {
 try {
-const todos = await Todo.find(
-);
+const category = req.query.category;
+
+let todos;
+
+if (category) {
+todos = await Todo.find({ category: category });
+} else {
+todos = await Todo.find();
+}
+
 res.json(todos);
 } catch (error) {
 res.status(500).json({ message: error.message });
 }
 });
+
+
+
+
+
 app.use(express.json());
 
 // Todo erstellen
